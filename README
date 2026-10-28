@@ -1,0 +1,18 @@
+# A week in the life of the human brain (Wang, G'Sell, Castellano, Richardson & Ghuman 2026, Nat Commun)
+
+Source: figshare 30716378 (CC BY 4.0), EP1117_NoAnnots.tar.gz: continuous clinical EDF files (one per monitoring day) of one
+participant (University of Pittsburgh epilepsy monitoring). Three residual EDF free-text annotation labels could not be positively classified as anonymous and were conservatively replaced with a generic event label; annotation onsets and durations are preserved. Original source and reversible annotation backups are retained separately, not included in this draft. Each EDF becomes one session
+(ses-day<N>). Signal samples are unchanged; the EDF header was de-identified here (patient and recording
+identification fields blanked, start date set to a fixed anonymization baseline, time of day kept). Total 109.22 h. Channel types are guessed
+from labels (EKG -> ECG, EMG/EOG, DC/trigger -> TRIG, rest -> SEEG); see channels.tsv.
+
+Final channel audit: LA–LG contact families are SEEG; standard scalp labels are EEG; EKG is ECG; Patient Event is TRIG; unassigned C-number channels are MISC. All source channels and samples retained. Large channel-specific DC offsets and inactive auxiliary channels are not amplitude envelopes. Native signal sampling is 500 Hz; the annotation storage rate is not a neural sampling rate.
+
+
+## Private NEMAR copy and access
+Source: https://doi.org/10.6084/m9.figshare.30716378 ; source licence CC-BY-4.0.
+This is a PRIVATE institutional research copy, not a publication or permission to change visibility.
+Access is limited to the depositor and NEMAR collaborators; other users should obtain the release from Figshare.
+Only de-identified recordings and BIDS metadata are included, not the source archive, private annotation backups, video, audio or imaging.
+The original source and reversible annotation records are retained separately; the re-identification key status is retained.
+One participant, five monitoring-day recordings, 109.2202778 hours. Person overlap with other Pittsburgh releases is unresolved; do not count this as a proven new individual. No matching source DOI, archive accession, title or Ghuman release was identified in the private-inclusive NEMAR inventory.

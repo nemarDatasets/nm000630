@@ -1,0 +1,5 @@
+{
+  "iEEGCoordinateSystem": "Other",
+  "iEEGCoordinateUnits": "n/a",
+  "iEEGCoordinateSystemDescription": "Per-contact coordinates are not given per channel name in the release (universalElectrodes_MNI.mat holds a group MNI table)."
+}

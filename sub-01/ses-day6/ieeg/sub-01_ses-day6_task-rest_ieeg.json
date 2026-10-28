@@ -1,0 +1,21 @@
+{
+  "TaskName": "rest",
+  "TaskDescription": "Continuous clinical intracranial monitoring (multi-day), no task (Wang et al. 2026).",
+  "SamplingFrequency": 500.0,
+  "PowerLineFrequency": 60,
+  "SoftwareFilters": "n/a",
+  "RecordingType": "continuous",
+  "RecordingDuration": 47596.0,
+  "SEEGChannelCount": 78,
+  "ECOGChannelCount": 0,
+  "EEGChannelCount": 29,
+  "EOGChannelCount": 0,
+  "ECGChannelCount": 2,
+  "EMGChannelCount": 0,
+  "MiscChannelCount": 19,
+  "TriggerChannelCount": 1,
+  "iEEGReference": "as recorded (see paper)",
+  "iEEGGround": "n/a",
+  "ElectricalStimulation": false,
+  "SubjectArtefactDescription": "EDF header de-identified for this draft (patient/recording fields blanked, start date set to a fixed anonymization baseline; time of day kept). Day 6 of the monitoring."
+}

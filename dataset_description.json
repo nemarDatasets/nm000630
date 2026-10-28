@@ -1,0 +1,30 @@
+{
+  "Name": "A week in the life of the human brain: multi-day continuous intracranial EEG of one participant (Wang et al. 2026, figshare 30716378)",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "raw",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Maxwell B. Wang",
+    "Max G'Sell",
+    "James F. Castellano",
+    "R. Mark Richardson",
+    "Avniel Singh Ghuman"
+  ],
+  "HowToAcknowledge": "Cite Wang M.B. et al. (2026) A week in the life of the human brain reveals stable states punctuated by chaotic-like transitions, Nature Communications, doi:10.1038/s41467-026-73347-y, and doi:10.6084/m9.figshare.30716378.",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.6084/m9.figshare.30716378",
+    "https://doi.org/10.1038/s41467-026-73347-y"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "10.6084/m9.figshare.30716378"
+    }
+  ],
+  "GeneratedBy": [
+    {
+      "Name": "convert_weeklong.py",
+      "Description": "find9 literature lane: EDF copied with a de-identified header"
+    }
+  ],
+  "Acknowledgements": "Private institutional copy of Figshare 30716378 under CC-BY-4.0; never request publication."
+}
