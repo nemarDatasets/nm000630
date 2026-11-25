@@ -1,6 +1,11 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
+  "title": "Multi-day continuous intracranial EEG of one human participant",
+  "description": "Continuous clinical intracranial EEG recorded over several days from a single epilepsy-monitoring patient at the University of Pittsburgh, totaling about 109 hours across five daily sessions. The recordings include stereo-EEG contacts, scalp EEG, ECG and trigger channels sampled at 500 Hz. The data support analysis of long-timescale brain dynamics, specifically stable states punctuated by chaotic-like transitions.",
+  "methods_description": "Continuous clinical EDF recordings were collected during epilepsy monitoring, one file per monitoring day, and converted to BIDS with each day as a session. Signal samples are unchanged. EDF headers were de-identified and three free-text annotations were replaced with a generic label. Channel types were assigned from labels as SEEG, EEG, ECG, TRIG or MISC.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
   "authors": {
     "Maxwell B. Wang": {
       "orcid": "0000-0002-9217-6593"
@@ -14,6 +19,28 @@
       "orcid": "0000-0003-1746-4656"
     }
   },
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "stereo-EEG"
+    },
+    {
+      "term": "long-term recording"
+    },
+    {
+      "term": "epilepsy monitoring"
+    },
+    {
+      "term": "brain dynamics"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.6084/m9.figshare.30716378",
@@ -36,48 +63,21 @@
       "relation_type": "IsDescribedBy"
     }
   ],
-  "title": "Multi-day continuous intracranial EEG of one human participant",
-  "license": "CC-BY-4.0",
-  "dataset_type": "raw",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
   "modalities": [
     "ieeg"
   ],
-  "resource_type_specific": "iEEG Dataset",
   "sizes": [
     "47.25 GB (6 files)"
   ],
   "formats": [
     ".edf",
     ".json",
+    ".md",
     ".py",
-    ".tsv"
+    ".tsv",
+    ".yml"
   ],
-  "description": "Multi-day continuous clinical intracranial EEG recordings from a single epilepsy monitoring participant at the University of Pittsburgh, totaling about 109 hours across five monitoring days. The recordings are stored as one session per day, with SEEG, scalp EEG, ECG and trigger channels sampled at 500 Hz. The data support analysis of long-timescale brain dynamics, including stable states and transitions between them.",
-  "methods_description": "Continuous clinical EDF recordings were collected during epilepsy monitoring, one file per day, at a native sampling rate of 500 Hz. Each EDF was converted to BIDS as a separate session, with EDF headers de-identified and signal samples left unchanged. Channel types were assigned from labels as SEEG, EEG, ECG, TRIG or MISC.",
-  "keywords": [
-    {
-      "term": "intracranial EEG"
-    },
-    {
-      "term": "stereoelectroencephalography"
-    },
-    {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
-    },
-    {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "long-term monitoring"
-    },
-    {
-      "term": "brain state transitions"
-    }
-  ],
-  "source_hash": "85abf4384c7765f2ed20a282020c2cd83f377db58c1631d970978c13739edbf9"
+  "source_hash": "094a5ef99e95730210440963aad8fc64ab6473fe4f89f199c9dce890da1b28db"
 }
