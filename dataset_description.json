@@ -1,5 +1,5 @@
 {
-  "Name": "A week in the life of the human brain: multi-day continuous intracranial EEG of one participant (Wang et al. 2026, figshare 30716378)",
+  "Name": "Multi-day continuous intracranial EEG of one human participant",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -26,5 +26,9 @@
       "Description": "find9 literature lane: EDF copied with a de-identified header"
     }
   ],
-  "Acknowledgements": "Private institutional copy of Figshare 30716378 under CC-BY-4.0; never request publication."
+  "Acknowledgements": "Private institutional copy of Figshare 30716378 under CC-BY-4.0; never request publication.",
+  "Version": "1.0.1",
+  "EthicsApprovals": [
+    "University of Pittsburgh Institutional Review Board; written informed consent (Wang et al. 2026, Nature Communications, doi:10.1038/s41467-026-73347-y)."
+  ]
 }

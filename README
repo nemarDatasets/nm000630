@@ -16,3 +16,7 @@ Access is limited to the depositor and NEMAR collaborators; other users should o
 Only de-identified recordings and BIDS metadata are included, not the source archive, private annotation backups, video, audio or imaging.
 The original source and reversible annotation records are retained separately; the re-identification key status is retained.
 One participant, five monitoring-day recordings, 109.2202778 hours. Person overlap with other Pittsburgh releases is unresolved; do not count this as a proven new individual. No matching source DOI, archive accession, title or Ghuman release was identified in the private-inclusive NEMAR inventory.
+
+## Ethics
+
+University of Pittsburgh Institutional Review Board; written informed consent (Wang et al. 2026, Nature Communications, doi:10.1038/s41467-026-73347-y).
