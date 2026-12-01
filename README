@@ -1,4 +1,4 @@
-# A week in the life of the human brain (Wang, G'Sell, Castellano, Richardson & Ghuman 2026, Nat Commun)
+# Multi-day continuous intracranial EEG of one human participant
 
 Source: figshare 30716378 (CC BY 4.0), EP1117_NoAnnots.tar.gz: continuous clinical EDF files (one per monitoring day) of one
 participant (University of Pittsburgh epilepsy monitoring). Three residual EDF free-text annotation labels could not be positively classified as anonymous and were conservatively replaced with a generic event label; annotation onsets and durations are preserved. Original source and reversible annotation backups are retained separately, not included in this draft. Each EDF becomes one session
