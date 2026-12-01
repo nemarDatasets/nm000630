@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Multi-day continuous intracranial EEG of one human participant",
-  "description": "Continuous clinical intracranial EEG recorded over several days from a single epilepsy-monitoring patient at the University of Pittsburgh, totaling about 109 hours across five daily sessions. The recordings include stereo-EEG contacts, scalp EEG, ECG and trigger channels sampled at 500 Hz. The data support analysis of long-timescale brain dynamics, specifically stable states punctuated by chaotic-like transitions.",
-  "methods_description": "Continuous clinical EDF recordings were collected during epilepsy monitoring, one file per monitoring day, and converted to BIDS with each day as a session. Signal samples are unchanged. EDF headers were de-identified and three free-text annotations were replaced with a generic label. Channel types were assigned from labels as SEEG, EEG, ECG, TRIG or MISC.",
+  "description": "Continuous clinical intracranial EEG (SEEG with scalp EEG, ECG and trigger channels) recorded over five monitoring days from a single epilepsy patient at the University of Pittsburgh, totaling about 109 hours. Data were sampled at 500 Hz and the EDF headers were de-identified. The recordings underpin a study of stable brain states punctuated by chaotic-like transitions over a week.",
+  "methods_description": "Continuous clinical EDF recordings from one participant during epilepsy monitoring, one file per monitoring day, each stored as a BIDS session. Native sampling rate is 500 Hz. Signal samples are unchanged, EDF headers were de-identified, and channel types were assigned from labels (SEEG, EEG, ECG, TRIG, MISC).",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -27,13 +27,15 @@
       "term": "stereo-EEG"
     },
     {
-      "term": "long-term recording"
+      "term": "long-term monitoring"
     },
     {
-      "term": "epilepsy monitoring"
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     },
     {
-      "term": "brain dynamics"
+      "term": "brain states"
     },
     {
       "term": "Electroencephalography",
@@ -79,5 +81,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "094a5ef99e95730210440963aad8fc64ab6473fe4f89f199c9dce890da1b28db"
+  "source_hash": "645aa971c7bc81e7962cf115c3fd8e4e29c2201de945668cfda29d4dac19655d"
 }
