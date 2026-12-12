@@ -1,5 +1,5 @@
 {
-  "Name": "Multi-day continuous intracranial EEG of one human participant",
+  "Name": "A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -17,7 +17,7 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.6084/m9.figshare.30716378"
+      "DOI": "10.6084/m9.figshare.30716378.v1"
     }
   ],
   "GeneratedBy": [
