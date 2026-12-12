@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Multi-day continuous intracranial EEG of one human participant",
-  "description": "Continuous clinical intracranial EEG (SEEG with scalp EEG, ECG and trigger channels) recorded over five monitoring days from a single epilepsy patient at the University of Pittsburgh, totaling about 109 hours. Data were sampled at 500 Hz and the EDF headers were de-identified. The recordings underpin a study of stable brain states punctuated by chaotic-like transitions over a week.",
-  "methods_description": "Continuous clinical EDF recordings from one participant during epilepsy monitoring, one file per monitoring day, each stored as a BIDS session. Native sampling rate is 500 Hz. Signal samples are unchanged, EDF headers were de-identified, and channel types were assigned from labels (SEEG, EEG, ECG, TRIG, MISC).",
+  "title": "A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions",
+  "description": "Continuous clinical intracranial EEG recorded over several days from one epilepsy monitoring patient at the University of Pittsburgh, totaling about 109 hours across five daily sessions. The recordings were sampled at 500 Hz and include SEEG, scalp EEG, ECG and trigger channels. The data support studies of long-timescale brain dynamics, specifically stable states punctuated by chaotic-like transitions. Headers were de-identified and signal samples are unchanged.",
+  "methods_description": "Continuous clinical EDF recordings were collected during epilepsy monitoring, one file per monitoring day, at a native sampling rate of 500 Hz. Channel types were assigned from labels (SEEG contact families, scalp EEG, ECG, trigger, misc). EDF headers were de-identified, and three free-text annotation labels were replaced with a generic event label.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -24,18 +24,18 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "stereo-EEG"
+      "term": "stereoelectroencephalography"
     },
     {
       "term": "long-term monitoring"
     },
     {
+      "term": "brain dynamics"
+    },
+    {
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "brain states"
     },
     {
       "term": "Electroencephalography",
@@ -63,6 +63,11 @@
       "identifier": "https://nemar.org/dataset/nm000630",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.30716378.v1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
     }
   ],
   "resource_type_general": "Dataset",
@@ -81,5 +86,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "645aa971c7bc81e7962cf115c3fd8e4e29c2201de945668cfda29d4dac19655d"
+  "source_hash": "c8e9781ae61083e1d90c39c4b3052883893f62e1457254f69b467655cb8064f5"
 }
