@@ -17,7 +17,8 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.6084/m9.figshare.30716378.v1"
+      "DOI": "10.6084/m9.figshare.30716378.v1",
+      "Version": "1"
     }
   ],
   "GeneratedBy": [
