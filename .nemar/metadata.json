@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions",
-  "description": "Continuous clinical intracranial EEG (SEEG) recorded over five monitoring days (about 109 hours) from a single epilepsy patient at the University of Pittsburgh. The recordings accompany a study of week-long human brain dynamics, which reports stable states punctuated by chaotic-like transitions. Signal samples are unchanged from the source, and only the EDF headers and a few free-text annotations were de-identified.",
-  "methods_description": "Continuous clinical EDF recordings, one per monitoring day, were sampled at 500 Hz during epilepsy monitoring. Each EDF is stored as one BIDS session. Channel types were assigned from labels (SEEG, EEG, ECG, TRIG, MISC). EDF headers were de-identified and three ambiguous annotation labels were replaced with a generic event label.",
+  "description": "Continuous intracranial EEG (SEEG) recordings from a single epilepsy patient monitored over five days (about 109 hours) at the University of Pittsburgh. The recordings were sampled at 500 Hz across 129 channels, with one BIDS session per monitoring day. They support analysis of long-timescale brain dynamics, in which stable brain states are punctuated by chaotic-like transitions. The data are a de-identified BIDS copy of a public figshare release.",
+  "methods_description": "Continuous clinical EDF recordings from an epilepsy monitoring unit, sampled at 500 Hz with 129 channels (SEEG, scalp EEG, ECG, trigger and misc channels). EDF headers were de-identified and free-text annotations were conservatively replaced with a generic label. Signal samples are unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -24,7 +24,7 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "stereo-EEG"
+      "term": "stereoelectroencephalography"
     },
     {
       "term": "long-term monitoring"
@@ -86,5 +86,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "623bc87ca8895d80ce3e1f840e5b25bcb9dbe00422806deb290ac8e07b726357"
+  "source_hash": "508877b95def54f795e59dee3e5f22cb6cb9bed92a9b997483ce8383671df8c3"
 }
