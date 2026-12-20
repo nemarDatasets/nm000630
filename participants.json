@@ -1,8 +1,5 @@
 {
   "species": {
     "Description": "species"
-  },
-  "source_id": {
-    "Description": "file-name code of the release"
   }
 }

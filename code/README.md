@@ -4,7 +4,7 @@
 
 Conversion scripts: `code/convert_weeklong.py`.
 
-Files added in this commit, copied byte-identically from the campaign harness (no code was edited; origin paths: `W` = `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` on Voyager, `P` = `projects/ieeg-nemar-handoff` in the campaign workspace):
+Files added in this commit, copied byte-identically from the campaign harness (no code was edited; origin paths: `W` = `./on Voyager, `P` = `projects/ieeg-nemar-handoff` in the campaign workspace):
 
 | file | origin | sha256 | why |
 |---|---|---|---|

@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bv import wtsv, wjson, signal_test
 
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005"
+R = "./data"
 D = f"{R}/work/find9/lit/weeklong-ghuman"; F = f"{D}/files"; X = f"{F}/extract"; OUT = f"{D}/bids_draft"
 
 
