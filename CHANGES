@@ -1,7 +1,17 @@
-1.0.2 2026-12-01
+1.0.3	2026-12-20
+  - README rewritten from the files on disk: 1 participant (sub-01), 5 sessions (ses-day1, ses-day2, ses-day4, ses-day5, ses-day6), 5 EDF iEEG recordings (109.22 h), 129 channels per recording (78 SEEG, 29 EEG, 2 ECG, 19 MISC, 1 TRIG), 500 Hz.
+  - README states the source as Figshare release 10.6084/m9.figshare.30716378.v1 and the release scope: the conversion uses only the one-participant public source, not the separately described 20-participant cohort.
+  - README File Organization lists the files that exist: no *_scans.tsv and no *_events.tsv; event markers are in the EDF recordings. Internal inventory and draft-status wording removed.
+  - Added LICENSE (CC BY 4.0 legal code).
+  - code/: removed internal paths, project labels and worker tags from convert_weeklong.py and bv.py; the script takes --work-dir and --out-dir; its dataset Name now matches dataset_description.json; it no longer writes a source_id column or a generated README. code/README.md rewritten.
+  - dataset_description.json: GeneratedBy description rewritten without internal labels; SourceDatasets cites the .v1 DOI with Version 1; Version 1.0.3.
+  - participants.json: species description clarified ("Species of the participant").
+  - CHANGES headers normalized to version and date separated by a tab.
+
+1.0.2	2026-12-01
   - Acknowledgements: replaced the private-copy / never-publish wording with the public source statement (Figshare 30716378, CC-BY-4.0 verified through the Figshare API on 2026-12-01).
   - No data file changed.
   - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
 
-1.0.1 2026-11-25
+1.0.1	2026-11-25
   - Prepare for NEMAR publication: add verified EthicsApprovals, clean dataset Name, and add standard NEMAR BIDS validation workflows.

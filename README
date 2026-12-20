@@ -1,28 +1,68 @@
 # A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions
 
-Source: figshare 30716378 (CC BY 4.0), EP1117_NoAnnots.tar.gz: continuous clinical EDF files (one per monitoring day) of one
-participant (University of Pittsburgh epilepsy monitoring). Three residual EDF free-text annotation labels could not be positively classified as anonymous and were conservatively replaced with a generic event label; annotation onsets and durations are preserved. Original source and reversible annotation backups are retained separately, not included in this draft. Each EDF becomes one session
-(ses-day<N>). Signal samples are unchanged; the EDF header was de-identified here (patient and recording
-identification fields blanked, start date set to a fixed anonymization baseline, time of day kept). Total 109.22 h. Channel types are guessed
-from labels (EKG -> ECG, EMG/EOG, DC/trigger -> TRIG, rest -> SEEG); see channels.tsv.
+This dataset is the multi-day continuous intracranial EEG of one participant, from the public Figshare release 10.6084/m9.figshare.30716378.v1 (CC BY 4.0), converted to BIDS. The release is the Wang, G'Sell, Castellano, Richardson & Ghuman (2026) study, Nature Communications, doi:10.1038/s41467-026-73347-y.
 
-Final channel audit: LA–LG contact families are SEEG; standard scalp labels are EEG; EKG is ECG; Patient Event is TRIG; unassigned C-number channels are MISC. All source channels and samples retained. Large channel-specific DC offsets and inactive auxiliary channels are not amplitude envelopes. Native signal sampling is 500 Hz; the annotation storage rate is not a neural sampling rate.
+Release scope: this conversion uses only the one-participant public source (Figshare release 10.6084/m9.figshare.30716378.v1). It does not include the separately described 20-participant cohort.
 
+## Contents
+
+- 1 participant (`sub-01`)
+- 5 sessions (`ses-day1`, `ses-day2`, `ses-day4`, `ses-day5`, `ses-day6`), one continuous EDF recording per session (one monitoring day each)
+- 5 EDF iEEG recordings, 109.22 h in total (sum of the recording durations in the sidecars: 393193 s)
+- 129 channels per recording: 78 SEEG, 29 EEG, 2 ECG, 19 MISC, 1 TRIG. Channel names and types are identical across all five recordings.
+- Sampling rate 500 Hz
+
+The source archive is `EP1117_NoAnnots.tar.gz`. The source file `universalElectrodes_MNI.mat` (a group MNI electrode table) is not included.
+
+## Conversion
+
+Each EDF is kept as EDF. The header was de-identified: the patient and recording identification fields are blanked and the start date is set to 01.01.85. The time of day is kept. Signal samples are unchanged.
+
+Free-text EDF annotation labels were replaced with a generic event label, and their onsets and durations are kept. Three labels were replaced.
+
+## Channels
+
+- LA1–LA10, LB1–LB12, LC1–LC12, LD1–LD12, LE1–LE8, LF1–LF12, LG1–LG12: SEEG contacts (78 in total)
+- FP1, FP2, F3, F4, C3, C4, P3, P4, `01`, O2, F7, F8, T3–T6, FZ, CZ, PZ, A1, A2, T1, T2, F9, F10, T9, T10, P9, P10: EEG (29)
+- EKG1, EKG2: ECG (2)
+- Patient Event: TRIG (1)
+- C110–C128: MISC (19)
+
+All source channels and samples are retained. Large channel-specific DC offsets and inactive auxiliary channels are kept as recorded and are not amplitude envelopes.
 
 ## Source and licence
-Source: https://doi.org/10.6084/m9.figshare.30716378 ; source licence CC-BY-4.0.
-Only de-identified recordings and BIDS metadata are included, not the source archive, private annotation backups, video, audio or imaging.
-The original source and reversible annotation records are retained separately; the re-identification key status is retained.
-One participant, five monitoring-day recordings, 109.2202778 hours. Person overlap with other Pittsburgh releases is unresolved; do not count this as a proven new individual. No matching source DOI, archive accession, title or Ghuman release was identified in the private-inclusive NEMAR inventory.
+
+- Source record: https://doi.org/10.6084/m9.figshare.30716378 (version 1), licence CC BY 4.0.
+- Only the de-identified recordings and BIDS metadata are included. The source archive, video, audio and imaging are not.
 
 ## Ethics
 
 University of Pittsburgh Institutional Review Board; written informed consent (Wang et al. 2026, Nature Communications, doi:10.1038/s41467-026-73347-y).
 
-Release scope: This conversion uses only the one-participant public source (Figshare release 10.6084/m9.figshare.30716378.v1), not the separately described 20-participant cohort.
-
 ## File Organization
 
-- dataset_description.json, README, CHANGES, participants.tsv, participants.json
-- sub-01/ses-*/ieeg/: continuous 129-channel EDF iEEG recordings (500 Hz), *_ieeg.json, *_channels.tsv, *_electrodes.tsv, *_coordsystem.json, and *_scans.tsv
-- code/: conversion script and summary
+```
+dataset_description.json
+participants.tsv
+participants.json
+README
+CHANGES
+LICENSE
+sub-01/
+  ses-day1/ieeg/   (also ses-day2, ses-day4, ses-day5, ses-day6)
+    sub-01_ses-dayN_task-rest_ieeg.edf      continuous EDF recording
+    sub-01_ses-dayN_task-rest_ieeg.json     recording metadata
+    sub-01_ses-dayN_task-rest_channels.tsv  channel names, types, units
+    sub-01_ses-dayN_electrodes.tsv          channel list (coordinates n/a)
+    sub-01_ses-dayN_coordsystem.json        coordinate system (Other, n/a)
+code/
+  convert_weeklong.py   conversion script
+  bv.py                 shared helpers used by the script
+  README.md             script usage and limits
+```
+
+- There is no `*_events.tsv` file. Event markers are carried inside the EDF recordings: the "Patient Event" trigger channel (listed in `*_channels.tsv` as TRIG), and any EDF+ annotation signals, which are not listed in `*_channels.tsv`.
+- There is no `*_scans.tsv` file.
+- Native signal sampling is 500 Hz. The annotation storage rate is not a neural sampling rate.
+- Contact coordinates are not given per channel. The `*_coordsystem.json` files declare the coordinate system as `Other` with units `n/a`.
+- `.bidsignore`, `.gitignore` and `.github/` are repository files and are not part of the BIDS dataset.

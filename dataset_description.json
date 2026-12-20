@@ -24,11 +24,11 @@
   "GeneratedBy": [
     {
       "Name": "convert_weeklong.py",
-      "Description": "find9 literature lane: EDF copied with a de-identified header"
+      "Description": "EDF files kept as EDF with a de-identified header; signal samples unchanged"
     }
   ],
   "Acknowledgements": "NEMAR copy of Figshare 30716378 under CC-BY-4.0.",
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "EthicsApprovals": [
     "University of Pittsburgh Institutional Review Board; written informed consent (Wang et al. 2026, Nature Communications, doi:10.1038/s41467-026-73347-y)."
   ]

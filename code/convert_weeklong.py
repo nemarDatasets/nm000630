@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""find9 lit lane: Wang, G'Sell, Castellano, Richardson & Ghuman 2026 Nat Commun (doi:10.1038/s41467-026-73347-y) "A week in
-the life of the human brain" - figshare 30716378 (CC BY 4.0): EP1117_NoAnnots.tar.gz = continuous EDF files (one per day) of one participant + universalElectrodes_MNI.mat. -> private BIDS-iEEG draft (EDF kept as EDF, header de-identified:
-patient/recording id fields blanked to 'X', start date set to 01.01.85; the time of day is kept). Run INSIDE a Voyager Job.
-NO upload. Never prints header field contents: only which fields were non-anonymous."""
-import glob, json, os, re, shutil, subprocess, sys, tarfile
+"""Convert the one-participant public release of "A Week in the Life of the Human Brain" (Wang, G'Sell, Castellano,
+Richardson & Ghuman 2026, Nature Communications, doi:10.1038/s41467-026-73347-y) to a BIDS iEEG dataset.
+
+Source: Figshare release 10.6084/m9.figshare.30716378.v1 (CC BY 4.0). The work directory must contain
+files/EP1117_NoAnnots.tar.gz (continuous EDF files, one per monitoring day) and files/universalElectrodes_MNI.mat.
+
+Usage: python3 convert_weeklong.py --work-dir <PATH_TO_WORK_DIR> --out-dir <PATH_TO_BIDS_OUTPUT>
+
+EDF files are kept as EDF. The header is de-identified: patient and recording identification fields are blanked
+and the start date is set to 01.01.85; the time of day is kept. Header field contents are never printed; the
+script reports only which fields were not anonymous."""
+import argparse, glob, json, os, re, shutil, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bv import wtsv, wjson, signal_test
-
-R = "./data"
-D = f"{R}/work/find9/lit/weeklong-ghuman"; F = f"{D}/files"; X = f"{F}/extract"; OUT = f"{D}/bids_draft"
 
 
 def hdr(p):
@@ -37,6 +41,12 @@ def anon_copy(src, dst, h):
 
 
 def main():
+    global D, F, X, OUT
+    ap = argparse.ArgumentParser(description="Convert the Figshare 30716378 one-participant release to BIDS iEEG.")
+    ap.add_argument("--work-dir", required=True, help="<PATH_TO_WORK_DIR>: directory holding files/ from the Figshare release")
+    ap.add_argument("--out-dir", required=True, help="<PATH_TO_BIDS_OUTPUT>: output BIDS dataset directory")
+    args = ap.parse_args()
+    D = os.path.abspath(args.work_dir); F = f"{D}/files"; X = f"{F}/extract"; OUT = os.path.abspath(args.out_dir)
     if os.path.exists(f"{OUT}/.nemar"): sys.exit("REFUSE: tree has .nemar")
     os.makedirs(X, exist_ok=True)
     if not glob.glob(f"{X}/*/*.EDF") and not glob.glob(f"{OUT}/sub-01/ses-*/ieeg/*.edf"):
@@ -103,25 +113,18 @@ def main():
         wtsv(f"{ses_dir}/{sub}_{ses}_electrodes.tsv", ["name", "x", "y", "z", "size"], [[l, "n/a", "n/a", "n/a", "n/a"] for l in chans])
         wjson(f"{ses_dir}/{sub}_{ses}_coordsystem.json", {"iEEGCoordinateSystem": "Other", "iEEGCoordinateUnits": "n/a",
               "iEEGCoordinateSystemDescription": "Per-contact coordinates are not given per channel name in the release (universalElectrodes_MNI.mat holds a group MNI table)."})
-    wtsv(f"{OUT}/participants.tsv", ["participant_id", "species", "source_id"], [[sub, "homo sapiens", "EP1117"]])
-    wjson(f"{OUT}/participants.json", {"species": {"Description": "species"}, "source_id": {"Description": "file-name code of the release"}})
-    wjson(f"{OUT}/dataset_description.json", {"Name": "A week in the life of the human brain: multi-day continuous intracranial EEG of one participant (Wang et al. 2026, figshare 30716378)",
+    wtsv(f"{OUT}/participants.tsv", ["participant_id", "species"], [[sub, "homo sapiens"]])
+    wjson(f"{OUT}/participants.json", {"species": {"Description": "Species of the participant"}})
+    wjson(f"{OUT}/dataset_description.json", {"Name": "A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions",
           "BIDSVersion": "1.10.0", "DatasetType": "raw", "License": "CC-BY-4.0", "Authors": ["Maxwell B. Wang", "Max G'Sell", "James F. Castellano", "R. Mark Richardson", "Avniel Singh Ghuman"],
           "HowToAcknowledge": "Cite Wang M.B. et al. (2026) A week in the life of the human brain reveals stable states punctuated by chaotic-like transitions, Nature Communications, doi:10.1038/s41467-026-73347-y, and doi:10.6084/m9.figshare.30716378.",
           "ReferencesAndLinks": ["https://doi.org/10.6084/m9.figshare.30716378", "https://doi.org/10.1038/s41467-026-73347-y"],
-          "SourceDatasets": [{"DOI": "10.6084/m9.figshare.30716378"}],
-          "GeneratedBy": [{"Name": "convert_weeklong.py", "Description": "find9 literature lane: EDF copied with a de-identified header"}]})
-    tot_h = sum(r["file_s"] for r in rep["runs"]) / 3600
-    open(f"{OUT}/README", "w").write(f"""# A week in the life of the human brain (Wang, G'Sell, Castellano, Richardson & Ghuman 2026, Nat Commun)
-
-Source: figshare 30716378 (CC BY 4.0), EP1117_NoAnnots.tar.gz: continuous clinical EDF files (one per monitoring day) of one
-participant (University of Pittsburgh epilepsy monitoring), released without annotations. Each EDF becomes one session
-(ses-day<N>). Signal samples are unchanged; the EDF header was de-identified here (patient and recording
-identification fields blanked, start date set to 01.01.85, time of day kept). Total {tot_h:.2f} h. Channel types are guessed
-from labels (EKG -> ECG, EMG/EOG, DC/trigger -> TRIG, rest -> SEEG); see channels.tsv.
-""")
+          "SourceDatasets": [{"DOI": "10.6084/m9.figshare.30716378.v1", "Version": "1"}],
+          "GeneratedBy": [{"Name": "convert_weeklong.py", "Description": "EDF files kept as EDF with a de-identified header; signal samples unchanged"}]})
+    # README.md / README are maintained by hand (the curated text is not generated here).
     open(f"{OUT}/.bidsignore", "w").write("code/\n")
     os.makedirs(f"{OUT}/code", exist_ok=True); shutil.copyfile(os.path.abspath(__file__), f"{OUT}/code/convert_weeklong.py")
+    tot_h = sum(r["file_s"] for r in rep["runs"]) / 3600
     rep.update(n_subjects=1, n_recordings=len(rep["runs"]), file_hours=tot_h)
     wjson(f"{D}/conversion_report.json", rep)
     print("SUMMARY", json.dumps({k: v for k, v in rep.items() if k != "runs"}))
