@@ -1,4 +1,4 @@
-# Multi-day continuous intracranial EEG of one human participant
+# A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions
 
 Source: figshare 30716378 (CC BY 4.0), EP1117_NoAnnots.tar.gz: continuous clinical EDF files (one per monitoring day) of one
 participant (University of Pittsburgh epilepsy monitoring). Three residual EDF free-text annotation labels could not be positively classified as anonymous and were conservatively replaced with a generic event label; annotation onsets and durations are preserved. Original source and reversible annotation backups are retained separately, not included in this draft. Each EDF becomes one session
@@ -20,3 +20,9 @@ One participant, five monitoring-day recordings, 109.2202778 hours. Person overl
 University of Pittsburgh Institutional Review Board; written informed consent (Wang et al. 2026, Nature Communications, doi:10.1038/s41467-026-73347-y).
 
 Release scope: This conversion uses only the one-participant public source (Figshare release 10.6084/m9.figshare.30716378.v1), not the separately described 20-participant cohort.
+
+## File Organization
+
+- dataset_description.json, README, CHANGES, participants.tsv, participants.json
+- sub-01/ses-*/ieeg/: continuous 129-channel EDF iEEG recordings (500 Hz), *_ieeg.json, *_channels.tsv, *_electrodes.tsv, *_coordsystem.json, and *_scans.tsv
+- code/: conversion script and summary
