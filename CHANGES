@@ -1,4 +1,5 @@
 1.0.3	2026-12-20
+  - README: amplitude step of each recording and its effect on quiet channels, from our own measurement; wording in the *_ieeg.json files (2026-12-29). No recording changed.
   - README rewritten from the files on disk: 1 participant (sub-01), 5 sessions (ses-day1, ses-day2, ses-day4, ses-day5, ses-day6), 5 EDF iEEG recordings (109.22 h), 129 channels per recording (78 SEEG, 29 EEG, 2 ECG, 19 MISC, 1 TRIG), 500 Hz.
   - README states the source as Figshare release 10.6084/m9.figshare.30716378.v1 and the release scope: the conversion uses only the one-participant public source, not the separately described 20-participant cohort.
   - README File Organization lists the files that exist: no *_scans.tsv and no *_events.tsv; event markers are in the EDF recordings. Internal inventory and draft-status wording removed.

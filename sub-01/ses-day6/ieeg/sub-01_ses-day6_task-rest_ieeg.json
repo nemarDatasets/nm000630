@@ -17,5 +17,5 @@
   "iEEGReference": "as recorded (see paper)",
   "iEEGGround": "n/a",
   "ElectricalStimulation": false,
-  "SubjectArtefactDescription": "EDF header de-identified for this draft (patient/recording fields blanked, start date set to a fixed anonymization baseline; time of day kept). Day 6 of the monitoring."
+  "SubjectArtefactDescription": "Patient and recording fields of the EDF header are blank and the start date is 01.01.85; the time of day is kept. Day 6 of the monitoring."
 }
