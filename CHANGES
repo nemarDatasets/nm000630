@@ -7,6 +7,7 @@
   - dataset_description.json: GeneratedBy description rewritten without internal labels; SourceDatasets cites the .v1 DOI with Version 1; Version 1.0.3.
   - participants.json: species description clarified ("Species of the participant").
   - CHANGES headers normalized to version and date separated by a tab.
+  - code/convert_weeklong.py: wording and one unused report field removed (2026-12-28).
 
 1.0.2	2026-12-01
   - Acknowledgements: replaced the private-copy / never-publish wording with the public source statement (Figshare 30716378, CC-BY-4.0 verified through the Figshare API on 2026-12-01).

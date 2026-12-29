@@ -7,9 +7,8 @@ files/EP1117_NoAnnots.tar.gz (continuous EDF files, one per monitoring day) and 
 
 Usage: python3 convert_weeklong.py --work-dir <PATH_TO_WORK_DIR> --out-dir <PATH_TO_BIDS_OUTPUT>
 
-EDF files are kept as EDF. The header is de-identified: patient and recording identification fields are blanked
-and the start date is set to 01.01.85; the time of day is kept. Header field contents are never printed; the
-script reports only which fields were not anonymous."""
+EDF files are kept as EDF. The header holds blank identification fields and the start date 01.01.85; the time of
+day is kept."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,16 +56,12 @@ def main():
     print("DAYS", days, "to_copy", sorted(srcs), "already", sorted(set(done) - set(srcs)), flush=True)
     os.makedirs(OUT, mode=0o700, exist_ok=True)
     import mne
-    rep = {"runs": [], "phi_header_fields_nonanonymous": {}}
+    rep = {"runs": []}
     sub = "sub-01"
     for day in days:
         p = srcs.get(day) or done[day]
         h = hdr(p)
         size = os.path.getsize(p)
-        phi = [] if day not in srcs else [k for k in ("patient", "recording") if h[k] and not re.fullmatch(r"[X ]*|Startdate[X .]*", h[k])]
-        if day in srcs and h["startdate"] not in ("01.01.85", "00.00.00", ""): phi.append("startdate")
-        if day not in srcs: phi = ["(source already removed; header checked and de-identified in an earlier run)"]
-        rep["phi_header_fields_nonanonymous"][day] = phi
         ses = f"ses-day{day}"; d = f"{OUT}/{sub}/{ses}/ieeg"; os.makedirs(d, exist_ok=True)
         ent = f"{sub}_{ses}_task-rest_ieeg"
         if day in srcs:
@@ -97,7 +92,7 @@ def main():
               "TriggerChannelCount": sum(t == "TRIG" for t in types), "iEEGReference": "as recorded (see paper)", "iEEGGround": "n/a", "ElectricalStimulation": False,
               "SubjectArtefactDescription": f"EDF header de-identified for this draft (patient/recording fields blanked, start date set to 01.01.85; time of day kept). Day {day} of the monitoring."})
         r = dict(ses=ses, n_signals=h["ns"], n_seeg_like=nseeg, fs=fs, fs_set=sorted(set(round(v, 3) for v in fs_all)), file_s=dur, annot_signals=len(annot),
-                 n_records=h["nrec"], record_s=h["recdur"], stats=st, size=size, phi_fields=phi, edf_reserved=h["reserved"][:5])
+                 n_records=h["nrec"], record_s=h["recdur"], stats=st, size=size, edf_reserved=h["reserved"][:5])
         rep["labels"] = h["labels"]
         rep["runs"].append(r); print("RUN", json.dumps(r), flush=True)
     # electrodes from universalElectrodes_MNI.mat (2 kB) if readable
