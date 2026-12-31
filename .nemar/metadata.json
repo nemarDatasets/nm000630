@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "A Week in the Life of the Human Brain: Stable States Punctuated by Chaotic-Like Transitions",
-  "description": "Continuous multi-day intracranial EEG (stereo-EEG and scalp EEG contacts) recorded from a single epilepsy-monitoring participant over five sessions, totaling about 109 hours at 500 Hz. The recordings accompany a study of the human brain's dynamics, which reports stable states punctuated by chaotic-like transitions. The BIDS conversion keeps the original EDF signals with de-identified headers and documents amplitude resolution and channel characteristics.",
-  "methods_description": "One participant was monitored continuously on five days with 129 channels per recording (78 SEEG, 29 EEG, 2 ECG, 19 MISC, 1 trigger) sampled at 500 Hz and stored as EDF. Headers were de-identified, free-text annotation labels were replaced with a generic label, and signal samples were left unchanged. Written informed consent was obtained under University of Pittsburgh IRB approval.",
+  "description": "Multi-day continuous intracranial EEG (stereo-EEG and scalp EEG) recorded from a single epilepsy-monitoring participant over five monitoring days, totaling about 109 hours at 500 Hz. The data accompany a study of stable brain states punctuated by chaotic-like transitions. This BIDS conversion de-identifies the EDF headers and keeps signal samples unchanged.",
+  "methods_description": "Continuous EDF iEEG recordings at 500 Hz with 129 channels (78 SEEG, 29 EEG, 2 ECG, 19 MISC, 1 trigger) across five sessions. EDF headers were de-identified, free-text annotation labels replaced with a generic label, and signal samples left unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,15 +30,15 @@
       "term": "long-term recording"
     },
     {
-      "term": "brain state dynamics"
+      "term": "brain states"
+    },
+    {
+      "term": "neural dynamics"
     },
     {
       "term": "Electroencephalography",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
-    },
-    {
-      "term": "chaotic transitions"
     }
   ],
   "related_identifiers": [
@@ -84,5 +84,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "45ef760ac273f08c3d1e402d639a44d3d1be16b8f25264afc7faf71349272c66"
+  "source_hash": "1ff9b59d743e1ed94a80a18015128b81b0859aa52f65c4eec7e49ab43a0a2179"
 }
